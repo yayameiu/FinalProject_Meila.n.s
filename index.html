@@ -1,40 +1,267 @@
-<?php
-$nama = "Meila Nurul Shafa";
-$profesi = "Mahasiswa Bisnis Digital";
-$deskripsi = "Saya adalah mahasiswa yang memiliki ketertarikan pada dunia teknologi, bisnis digital, desain, dan pengembangan website.";
-$foto = "photo profile.jpg";
-
-$keahlian = [
-    "HTML & CSS",
-    "PHP Dasar",
-    "Microsoft Excel",
-    "Canva Design",
-    "Video Editing"
-];
-
-$proyek = [
-    [
-        "judul" => "Website Portfolio",
-        "deskripsi" => "Membuat website pribadi menggunakan HTML, CSS, dan PHP."
-    ],
-    [
-        "judul" => "Desain Grafis",
-        "deskripsi" => "Membuat desain poster dan konten media sosial."
-    ],
-    [
-        "judul" => "Analisis Data",
-        "deskripsi" => "Mengolah dan menyajikan data menggunakan Microsoft Excel."
-    ]
-];
-?>
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CV & Portfolio | <?php echo $nama; ?></title>
-    <link rel="stylesheet" href="style.css">
+    <title>CV & Portfolio | Meila Nurul Shafa</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Dancing Script', cursive;
+            background: #ffffff;
+            color: #7b5881;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #412f44;
+            padding: 18px 8%;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #f1d7f6;
+            font-size: 25px;
+        }
+
+        .navbar ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover {
+            color: #9a5f8c;
+        }
+
+        .home {
+            min-height: 500px;
+            padding: 80px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+            background: #e4edf3;
+        }
+
+        .home-content {
+            max-width: 600px;
+        }
+
+        .welcome {
+            color: #94699b;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .home h1 {
+            font-size: 42px;
+            margin: 15px 0;
+        }
+
+        .home h1 span {
+            color: #cc78c4;
+        }
+
+        .home h3 {
+            margin-bottom: 15px;
+            color: #475569;
+        }
+
+        .home-content p {
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #441643;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .btn:hover {
+            background: #ecc1e8;
+        }
+
+        .profile-image {
+            display: flex;
+            justify-content: center;
+        }
+
+        .foto-profil {
+            width: 230px;
+            height: 230px;
+            border-radius: 50%;
+            border: 6px solid white;
+            object-fit: cover;
+            object-position: top;
+        }
+
+        section {
+            padding: 65px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 30px;
+            margin-bottom: 35px;
+            color: #a9037a;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .biodata {
+            margin-top: 25px;
+            padding: 25px;
+            background: white;
+            border-radius: 10px;
+            text-align: left;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .education {
+            background: #fdddff;
+        }
+
+        .education-card {
+            background: white;
+            padding: 25px;
+            max-width: 600px;
+            margin: auto;
+            border-left: 5px solid #49093d;
+            border-radius: 8px;
+        }
+
+        .skill-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 18px 25px;
+            border-radius: 8px;
+            border: 1px solid #bae6fd;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .skill-card:hover {
+            background: #f983aadf;
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        .projects {
+            background: #ffd5eb;
+        }
+
+        .project-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .project-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .project-icon {
+            color: #ff02dd;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .project-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .contact {
+            text-align: center;
+        }
+
+        .contact-info {
+            margin-top: 20px;
+        }
+
+        footer {
+            background: #0f172a;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media screen and (max-width: 768px) {
+
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .navbar ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .home {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding: 50px 7%;
+            }
+
+            .home h1 {
+                font-size: 30px;
+            }
+
+            .foto-profil {
+                width: 180px;
+                height: 180px;
+            }
+
+            .project-container {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 45px 7%;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -56,14 +283,14 @@ $proyek = [
 <section class="home" id="home">
     <div class="home-content">
         <p class="welcome">SELAMAT DATANG DI WEBSITE PORTOFOLIO SAYA</p>
-        <h1>Halo, Saya <span><?php echo $nama; ?></span></h1>
-        <h3><?php echo $profesi; ?></h3>
-        <p><?php echo $deskripsi; ?></p>
+        <h1>Halo, Saya <span>Meila Nurul Shafa</span></h1>
+        <h3>Mahasiswa Bisnis Digital</h3>
+        <p>Saya adalah mahasiswa yang memiliki ketertarikan pada dunia teknologi, bisnis digital, desain, dan pengembangan website.</p>
         <a href="#about" class="btn">Lihat Profil Saya</a>
     </div>
 
     <div class="profile-image">
-        <img src="<?php echo $foto; ?>" alt="Foto <?php echo $nama; ?>" class="foto-profil">
+        <img src="poto.jpeg" alt="Foto Meila Nurul Shafa" class="foto-profil">
     </div>
 </section>
 
@@ -81,7 +308,7 @@ $proyek = [
         </p>
 
         <div class="biodata">
-            <p><strong>Nama:</strong> <?php echo $nama; ?></p>
+            <p><strong>Nama:</strong> Meila Nurul Shafa</p>
             <p><strong>Status:</strong> Mahasiswa Bisnis Digital</p>
             <p><strong>Program Studi:</strong> Bisnis Digital</p>
             <p><strong>Pendidikan:</strong> Universitas Yatsi Madani</p>
@@ -104,11 +331,11 @@ $proyek = [
     <h2 class="section-title">Keahlian Saya</h2>
 
     <div class="skill-container">
-        <?php foreach ($keahlian as $skill): ?>
-            <div class="skill-card">
-                <?php echo $skill; ?>
-            </div>
-        <?php endforeach; ?>
+        <div class="skill-card">HTML &amp; CSS</div>
+        <div class="skill-card">PHP Dasar</div>
+        <div class="skill-card">Microsoft Excel</div>
+        <div class="skill-card">Canva Design</div>
+        <div class="skill-card">Video Editing</div>
     </div>
 </section>
 
@@ -117,17 +344,21 @@ $proyek = [
 
     <div class="project-container">
 
-        <?php foreach ($proyek as $item): ?>
-
         <div class="project-card">
             <div class="project-icon">✦</div>
-
-            <h3><?php echo $item["judul"]; ?></h3>
-
-            <p><?php echo $item["deskripsi"]; ?></p>
+            <h3>Website Portfolio</h3>
+            <p>Membuat website pribadi menggunakan HTML, CSS, dan PHP.</p>
         </div>
-
-        <?php endforeach; ?>
+<div class="project-card">
+            <div class="project-icon">✦</div>
+            <h3>Desain Grafis</h3>
+            <p>Membuat desain poster dan konten media sosial.</p>
+        </div>
+<div class="project-card">
+            <div class="project-icon">✦</div>
+            <h3>Analisis Data</h3>
+            <p>Mengolah dan menyajikan data menggunakan Microsoft Excel.</p>
+        </div>
 
     </div>
 </section>
@@ -145,7 +376,7 @@ $proyek = [
 
 <!-- FOOTER -->
 <footer>
-    <p>&copy; <?php echo date("Y"); ?> <?php echo $nama; ?>. All Rights Reserved.</p>
+    <p>&copy; 2026 Meila Nurul Shafa. All Rights Reserved.</p>
 </footer>
 
 </body>
